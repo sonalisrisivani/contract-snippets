@@ -4,6 +4,10 @@ Keep copy-paste API examples honest. Contract Snippets checks JSON blocks in Mar
 
 A spec linter checks the API description; this check is for examples that live separately in READMEs and guides. For example, if an endpoint starts requiring an integer but the guide still shows a string, the spec can be valid while the guide is wrong.
 
+## See it catch a real change
+
+The [ASP.NET Core quickstart](examples/aspnet-core/) generates an OpenAPI document from a real .NET 10 build. A current example with `"quantity": 2` passes; the stale example with `"quantity": "2"` fails and points to `/quantity`. The guide includes the CI step to adapt to your repo.
+
 ## Try it
 
 Install with Python 3.10+ in a virtual environment:
