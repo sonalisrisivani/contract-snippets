@@ -1,0 +1,25 @@
+name: Contract Snippets
+description: Check Markdown JSON examples against an OpenAPI 3.1 JSON document.
+inputs:
+  spec:
+    description: Path to the generated OpenAPI 3.1 JSON document.
+    required: true
+  markdown:
+    description: Markdown paths, one per line. Spaces in paths are supported.
+    required: true
+  working-directory:
+    description: Directory used to resolve the spec and Markdown paths.
+    default: '.'
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.13'
+    - name: Validate contract snippets
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        CONTRACT_SNIPPETS_SPEC: ${{ inputs.spec }}
+        CONTRACT_SNIPPETS_MARKDOWN: ${{ inputs.markdown }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/check-snippets.sh"

@@ -32,3 +32,26 @@ jobs:
           dotnet-version: '10.0.x'
       - run: python -m pip install .
       - run: python examples/aspnet-core/verify.py
+      - name: Build a clean consumer repository
+        run: |
+          bash examples/aspnet-core/create-consumer.sh "$RUNNER_TEMP/orders-consumer"
+          dotnet build "$RUNNER_TEMP/orders-consumer/OrdersApi/OrdersApi.csproj"
+      - name: Check the consumer README
+        uses: ./
+        with:
+          working-directory: ${{ runner.temp }}/orders-consumer
+          spec: OrdersApi/obj/openapi/orders-api.json
+          markdown: README.md
+      - name: Make the consumer README stale
+        run: sed -i 's/"quantity":2/"quantity":"2"/' "$RUNNER_TEMP/orders-consumer/README.md"
+      - name: Check the stale consumer README
+        id: stale
+        continue-on-error: true
+        uses: ./
+        with:
+          working-directory: ${{ runner.temp }}/orders-consumer
+          spec: OrdersApi/obj/openapi/orders-api.json
+          markdown: README.md
+      - name: Require the stale README to fail
+        if: always() && steps.stale.outcome != 'skipped'
+        run: test "${{ steps.stale.outcome }}" = failure

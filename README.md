@@ -6,7 +6,7 @@ A spec linter checks the API description; this check is for examples that live s
 
 ## See it catch a real change
 
-The [ASP.NET Core quickstart](examples/aspnet-core/) generates an OpenAPI document from a real .NET 10 build. A current example with `"quantity": 2` passes; the stale example with `"quantity": "2"` fails and points to `/quantity`. The guide includes the CI step to adapt to your repo.
+The [ASP.NET Core quickstart](examples/aspnet-core/) generates an OpenAPI document from a real .NET 10 build. A current example with `"quantity": 2` passes; the stale example with `"quantity": "2"` fails and points to `/quantity`. Add the [reusable GitHub Action](docs/github-action.md) to your CI, or follow the [two-minute interview demo](docs/interview-demo.md).
 
 **Maintain an API with OpenAPI 3.1 and JSON examples in Markdown?** [Try the checker on one snippet and tell us what got in your way](https://github.com/sonalisrisivani/contract-snippets/issues/6). You don’t need to open a PR or share a private spec.
 
