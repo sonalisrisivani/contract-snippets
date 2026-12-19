@@ -22,7 +22,24 @@ contract-snippets --spec examples/openapi.json examples/orders.md
 contract-snippets --spec examples/openapi.json examples/stale.md
 ```
 
-The first command passes. The second exits 1 and reports `examples/stale.md:3: /quantity`. On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell.
+The first command passes. The second exits 1 and reports `examples/stale.md:3: /quantity`.
+
+On Windows, run these commands in PowerShell from the repository root.
+Calling the virtual environment's executables directly lets you skip activation
+without changing the execution policy.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install .
+.\.venv\Scripts\contract-snippets.exe --spec examples/openapi.json examples/orders.md
+$LASTEXITCODE
+.\.venv\Scripts\contract-snippets.exe --spec examples/openapi.json examples/stale.md
+$LASTEXITCODE
+```
+
+Expect `0` for the orders example. The stale example intentionally exits `1`.
+Look for `examples\stale.md:3: /quantity` in the diagnostic. Check
+`$LASTEXITCODE` immediately after each command to see that command's result.
 
 Mark the fences you want checked. The last token is `request` or an exact HTTP status such as `201`.
 
