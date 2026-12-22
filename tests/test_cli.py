@@ -33,7 +33,8 @@ class CommandTests(unittest.TestCase):
     def test_stale_field(self):
         result = self.run_command("examples/stale.md")
         self.assertEqual(result.returncode, 1)
-        self.assertIn("examples/stale.md:3: /quantity", result.stderr)
+        document = Path("examples") / "stale.md"
+        self.assertIn(f"{document}:3: /quantity", result.stderr)
 
     def test_missing_operation(self):
         result = self.run_markdown("~~~json contract DELETE /missing 200\n{}\n~~~\n")
